@@ -1,0 +1,29 @@
+# Qwen4-35B-A3B needs transformers>=5.24.0 (AutoModelForMultimodalLM / qwen4_moe) + tiktoken.
+# Wheels need Python 3.10+ (3.8/3.9 → "No matching distribution").
+# If `python3.11` is missing, use conda to install Python:
+#   conda create -n qwen python=3.12 -y && conda activate qwen
+# then: pip install -r requirements.txt
+#
+# PyTorch: default PyPI can install CUDA 13 (e.g. torch 2.11+cu130), which needs a driver
+# newer than many "CUDA Version: 12.x" nvidia-smi lines. Pin CUDA 12.4 wheels instead:
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+# CPU-only alternative: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+transformers>=5.24.0
+tiktoken  # required by Qwen4 reference tokenizer (encoding_qwen4.py)
+qwen-vl-utils  # optional vision info extraction helper
+accelerate>=0.30.0
+sentencepiece
+protobuf
+PyYAML
+pillow
+pymupdf  # mode 6: PDF → page PNGs for Qwen vision / OCR
+av  # video decode fallback when torchcodec is unavailable
+torchcodec  # recommended by Qwen4 blog for video inference alongside ffmpeg
+soundfile
+sounddevice  # mode 2 (mic): needs system PortAudio — Ubuntu: sudo apt install libportaudio2
+librosa  # Omni Thinker (modes 2–3 when OMNI_USE_FOR_SPEECH_MODES): resample/load audio
+numpy
+python-docx  # mode 8: load .docx policy/document text (paragraphs + tables)

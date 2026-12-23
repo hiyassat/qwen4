@@ -1,0 +1,75 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Packaging & build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Model weights & Hugging Face cache
+hf_cache/
+checkpoints/
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# Runtime caches, outputs, sessions, uploads & logs
+pdf_ocr_cache/
+ocr_benchmark_out/
+tts_output/
+qwen-fastapi/data/
+isolated-fastapi/data/
+isolated-fastapi/logs/
+isolated-fastapi/sandbox/
+*.log
+logs/
+
+# Large local media & sample documents
+/*.pdf
+/*.mp3
+/*.mp4
+/*.wav
+/*.jpg
+/*.jpeg
+/*.png
+/*.webp
+/Untitled
+/text.txt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
